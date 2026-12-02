@@ -102,9 +102,11 @@ termcapinfo xterm*|rxvt*|kterm*|Eterm* hs:ts=\E]0;:fs=\007:ds=\E]0;\007
 # 1=red 2=green 7=white 10=bright green 12=bright blue 15=bright white
 # note: screen 5 misplaces colors if the text right before %= is empty, hence the
 # space after %+Lw (needed when the last window is selected); %f adds the *
+# %h is the title the running program sets (e.g. Claude Code's session topic);
+# screen 5.0.1 garbles non-ASCII, so Claude's leading symbol shows as junk
 # status bar lives in the caption line; the hardstatus line below it is left
 # blank and used only for messages, so they never cover the bar
-caption always '%{= 10;0}[ %{10;0}%H %{2;0}][%= %{= 7;0}%-Lw%{1;0}(%{15;0}%n%f%t%?(%u)%?%{1;0})%{7;0}%+Lw %= %{2;0}][%{12;0} %m-%d%{15;0} %c %{2;0}]'
+caption always '%{= 10;0}[ %{10;0}%H %{2;0}][%= %{= 7;0}%-Lw%{1;0}(%{15;0}%n%f%t%?: %h%?%?(%u)%?%{1;0})%{7;0}%+Lw %= %{2;0}][%{12;0} %m-%d%{15;0} %c %{2;0}]'
 hardstatus alwayslastline ''
 
 defscrollback 4000 
@@ -141,8 +143,11 @@ defnonblock 5
 # screen -t mail 8 mutt
 # screen -t daemon 9 tail -f /var/log/daemon.log
 
+# new windows (startup and C-a c) open in ~/workspaces instead of wherever
+# screen was launched from
+chdir $HOME/workspaces
 
 screen
 screen
 screen
-select 0 
+select 0

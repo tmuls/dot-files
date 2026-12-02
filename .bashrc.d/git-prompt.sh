@@ -34,7 +34,8 @@ __screen_cmd_title() {
 }
 case "$TERM" in
     screen*)
-        PROMPT_COMMAND='printf "\033ksh\033\\"'
+        # window name back to "sh", and clear any title the last program set
+        PROMPT_COMMAND='printf "\033ksh\033\\\\\033]0;\007"'
         PS0='$(__screen_cmd_title)'
         ;;
 esac
